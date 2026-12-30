@@ -712,7 +712,14 @@
         <div class="download-panel">
             <strong>LAB-01.zip</strong>
             <p>Seis archivos TXT independientes.</p>
-            <p>Material pendiente de publicación.</p>
+            
+<a href="LAB-01.zip" download
+   class="download-results"
+   style="display:inline-block; margin-top:16px;
+          text-decoration:none;">
+    Descargar material (.zip)
+</a>
+
         </div>
     </div>
 
@@ -868,10 +875,9 @@ function downloadResults() {
         const inputs = row.querySelectorAll("input");
 
         lines.push(
-            "Archivo: " + file,
+            "Hash: " + (file || "Sin respuesta"),
             "Algoritmo: " + (inputs[1].value.trim() || "Sin respuesta"),
             "Palabra recuperada: " + (inputs[2].value.trim() || "Sin respuesta"),
-            "Tiempo: " + (inputs[2].value.trim() || "Sin respuesta"),
             "----------------------------------------",
             ""
         );
