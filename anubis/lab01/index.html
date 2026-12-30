@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LAB-01 | RSC Anubis</title>
+    <style>
+        :root {
+            --bg: #03070d;
+            --bg-soft: #07111d;
+            --panel: rgba(9, 22, 36, 0.88);
+
+            --blue: #00a8ff;
+            --blue-light: #58d8ff;
+            --red: #ff334f;
+
+            --text: #f4f8fc;
+            --muted: #93a9bb;
+            --border: rgba(67, 186, 255, 0.20);
+
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family:
+                Inter,
+                "Segoe UI",
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 50% -10%,
+                    rgba(0, 168, 255, 0.18),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    180deg,
+                    #02060b 0%,
+                    #06101a 50%,
+                    #02060b 100%
+                );
+
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* --------------------------------------------------
+           NAVBAR
+        -------------------------------------------------- */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            background: rgba(3, 7, 13, 0.90);
+            backdrop-filter: blur(14px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            max-width: var(--max-width);
+            margin: auto;
+            padding: 18px 24px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .brand span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            color: #c9d8e4;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            transition: 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue-light);
+        }
+
+        /* --------------------------------------------------
+           HERO
+        -------------------------------------------------- */
+
+        .hero {
+            min-height: 82vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 90px 24px 70px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+            width: 700px;
+            height: 700px;
+
+            border-radius: 50%;
+
+            background:
+                radial-gradient(
+                    circle,
+                    rgba(0, 168, 255, 0.10),
+                    transparent 65%
+                );
+
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 900px;
+            z-index: 2;
+        }
+
+        .logo {
+            width: min(290px, 75vw);
+            margin-bottom: 30px;
+
+            filter:
+                drop-shadow(0 0 18px rgba(0, 168, 255, 0.30));
+        }
+
+        .eyebrow {
+            color: var(--blue-light);
+
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 0.82rem;
+            font-weight: 700;
+
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 7vw, 5.3rem);
+            line-height: 1.05;
+            letter-spacing: -2px;
+
+            margin-bottom: 24px;
+        }
+
+        h1 .blue {
+            color: var(--blue);
+        }
+
+        h1 .red {
+            color: var(--red);
+        }
+
+        .hero-description {
+            max-width: 760px;
+            margin: 0 auto 35px;
+
+            color: #b9c9d6;
+            font-size: 1.12rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 180px;
+
+            padding: 13px 24px;
+
+            border-radius: 8px;
+            border: 1px solid var(--blue);
+
+            font-weight: 700;
+
+            transition: 0.25s;
+        }
+
+        .button-primary {
+            background: var(--blue);
+            color: #00101b;
+        }
+
+        .button-primary:hover {
+            background: var(--blue-light);
+            box-shadow: 0 0 25px rgba(0, 168, 255, 0.30);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .button-secondary:hover {
+            background: rgba(0, 168, 255, 0.08);
+        }
+
+        /* --------------------------------------------------
+           GENERAL SECTIONS
+        -------------------------------------------------- */
+
+        section {
+            padding: 90px 24px;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading .small {
+            color: var(--blue);
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .section-heading h2 {
+            margin-top: 10px;
+            margin-bottom: 15px;
+
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+        }
+
+        /* --------------------------------------------------
+           EDUCATION
+        -------------------------------------------------- */
+
+        .education {
+            background:
+                linear-gradient(
+                    180deg,
+                    transparent,
+                    rgba(0, 168, 255, 0.025),
+                    transparent
+                );
+        }
+
+        .areas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .area-card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+
+            padding: 32px;
+
+            transition: 0.3s;
+        }
+
+        .area-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 168, 255, 0.55);
+
+            box-shadow:
+                0 12px 35px rgba(0, 0, 0, 0.30);
+        }
+
+        .area-icon {
+            font-size: 2rem;
+            margin-bottom: 18px;
+        }
+
+        .area-card h3 {
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .area-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* --------------------------------------------------
+           RSC APPS
+        -------------------------------------------------- */
+
+        .apps {
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(290px, 1fr));
+
+            gap: 24px;
+        }
+
+        .app-card {
+            position: relative;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(11, 28, 44, 0.95),
+                    rgba(4, 11, 18, 0.95)
+                );
+
+            border: 1px solid var(--border);
+            border-radius: 16px;
+
+            padding: 30px;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+        .app-card::before {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 3px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--blue),
+                    var(--red)
+                );
+        }
+
+        .app-card:hover {
+            transform: translateY(-6px);
+
+            border-color: rgba(0, 168, 255, 0.55);
+
+            box-shadow:
+                0 18px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        .app-status {
+            display: inline-block;
+
+            padding: 4px 10px;
+            margin-bottom: 20px;
+
+            border-radius: 20px;
+
+            background: rgba(0, 168, 255, 0.10);
+            border: 1px solid rgba(0, 168, 255, 0.30);
+
+            color: var(--blue-light);
+
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .app-card h3 {
+            font-size: 1.55rem;
+            margin-bottom: 12px;
+        }
+
+        .app-card p {
+            color: var(--muted);
+            min-height: 72px;
+        }
+
+        .app-tech {
+            margin: 22px 0;
+
+            color: #b9cbd9;
+            font-size: 0.85rem;
+        }
+
+        .app-link {
+            color: var(--blue-light);
+            font-weight: 700;
+        }
+
+        .app-link:hover {
+            color: white;
+        }
+
+        .coming {
+            opacity: 0.65;
+        }
+
+        /* --------------------------------------------------
+           PHILOSOPHY
+        -------------------------------------------------- */
+
+        .philosophy-box {
+            max-width: 900px;
+            margin: auto;
+
+            padding: 45px;
+
+            text-align: center;
+
+            border: 1px solid var(--border);
+            border-radius: 18px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    rgba(0, 168, 255, 0.08),
+                    transparent 55%
+                ),
+                var(--panel);
+        }
+
+        .philosophy-box h2 {
+            margin-bottom: 18px;
+            font-size: 2rem;
+        }
+
+        .philosophy-box p {
+            color: #afc1cf;
+            max-width: 720px;
+            margin: auto;
+        }
+
+        /* --------------------------------------------------
+           FOOTER
+        -------------------------------------------------- */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            padding: 45px 24px;
+
+            text-align: center;
+
+            background: #02060a;
+        }
+
+        footer .footer-brand {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        .developer {
+            margin-top: 12px;
+            color: #d9e6ef;
+        }
+
+        /* --------------------------------------------------
+           RESPONSIVE
+        -------------------------------------------------- */
+
+        @media (max-width: 850px) {
+            .areas {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                min-height: auto;
+            }
+
+            .philosophy-box {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+    <style>
+        .labs-container {
+            max-width: 1180px;
+            margin: auto;
+            padding: 60px 24px;
+        }
+        .labs-heading {
+            text-align: center;
+            padding: 70px 20px 35px;
+        }
+        .labs-heading h1 {
+            font-size: clamp(36px, 6vw, 64px);
+            margin-bottom: 18px;
+        }
+        .labs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+            gap: 24px;
+            justify-content: center;
+        }
+        .lab-avatar {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+        .labs-footer {
+            text-align: center;
+            padding: 40px 20px;
+            opacity: .7;
+        }
+    </style>
+
+<style>
+.exercise-container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px 24px 60px;
+}
+.exercise-section {
+    background: rgba(128,128,128,.05);
+    border: 1px solid rgba(128,128,128,.25);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 24px;
+}
+.exercise-section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+.exercise-section label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    cursor: pointer;
+}
+.exercise-section input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #c9a66b;
+}
+.download-panel {
+    padding: 20px;
+    border: 1px dashed #c9a66b;
+    border-radius: 10px;
+}
+.table-scroll {
+    overflow-x: auto;
+}
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+.results-table th,
+.results-table td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid rgba(128,128,128,.2);
+}
+.results-table input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(128,128,128,.35);
+    border-radius: 6px;
+}
+</style>
+
+<style>
+#student-name {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    padding: 12px;
+    margin: 20px 0;
+    background: transparent;
+    color: inherit;
+    border: 1px solid rgba(128,128,128,.35);
+    border-radius: 8px;
+}
+
+.download-results {
+    padding: 14px 24px;
+    background: #c9a66b;
+    color: #151515;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.download-results:hover {
+    filter: brightness(1.12);
+}
+</style>
+
+<style>
+.hash-value {
+    font-family: monospace;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    width: 55%;
+    user-select: all;
+}
+.results-table {
+    table-layout: fixed;
+}
+.results-table th:first-child {
+    width: 55%;
+}
+.results-table th:nth-child(2) {
+    width: 18%;
+}
+.results-table th:nth-child(3) {
+    width: 27%;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="https://eaim123.github.io/" class="brand">
+            <span>RSC</span> Educación
+        </a>
+        <div class="nav-links">
+            <a href="https://eaim123.github.io/">Inicio</a>
+            <a href="https://eaim123.github.io/#aplicaciones">Aplicaciones</a>
+            <a href="../../">RSC Labs</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+<section class="labs-heading">
+    <p>RSC ANUBIS / LAB-01</p>
+    <h1>Recuperación de contraseñas</h1>
+    <p>Nivel básico · 30 minutos</p>
+</section>
+
+<section class="exercise-container">
+
+    <div class="exercise-section">
+        <h2>01. Escenario</h2>
+        <p>
+            Se dispone de seis hashes generados a partir
+            de diferentes palabras. Su misión es recuperar
+            las palabras originales utilizando RSC Anubis.
+        </p>
+    </div>
+
+    <div class="exercise-section">
+        <h2>02. Material del laboratorio</h2>
+        <div class="download-panel">
+            <strong>LAB-01.zip</strong>
+            <p>Seis archivos TXT independientes.</p>
+            <p>Material pendiente de publicación.</p>
+        </div>
+    </div>
+
+    <div class="exercise-section">
+        <h2>03. Actividades</h2>
+
+        <label><input type="checkbox">
+            Descargar y descomprimir el material.
+        </label>
+
+        <label><input type="checkbox">
+            Abrir RSC Anubis.
+        </label>
+
+        <label><input type="checkbox">
+            Cargar cada archivo individualmente.
+        </label>
+
+        <label><input type="checkbox">
+            Identificar el algoritmo correspondiente.
+        </label>
+
+        <label><input type="checkbox">
+            Intentar recuperar las palabras originales.
+        </label>
+
+        <label><input type="checkbox">
+            Registrar los resultados obtenidos.
+        </label>
+    </div>
+
+    <div class="exercise-section">
+        <h2>04. Resultados</h2>
+
+        <div class="table-scroll">
+            <table class="results-table">
+                <thead>
+                    <tr>
+                        <th>Hash</th>
+                        <th>Algoritmo</th>
+                        <th>Palabra recuperada</th>
+                        <th>Tiempo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+    <tr>
+        <td><input type="text" placeholder="Ingrese el hash" class="hash-input" spellcheck="false"></td>
+        <td><input type="text" placeholder="Algoritmo"></td>
+        <td><input type="text" placeholder="Resultado"></td>
+        <td><input type="text" placeholder="Tiempo"></td>
+    </tr>
+    
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    
+<div class="exercise-section">
+    <h2>05. Entrega del laboratorio</h2>
+
+    <p>Ingrese su nombre y descargue el archivo
+       con los resultados obtenidos.</p>
+
+    <input type="text" id="student-name"
+           placeholder="Nombre completo del estudiante">
+
+    <button type="button" class="download-results"
+            onclick="downloadResults()">
+        Descargar respuestas (.txt)
+    </button>
+</div>
+
+
+    <a href="../">← Volver a Anubis Labs</a>
+
+</section>
+</main>
+
+<footer class="labs-footer">
+    <p>RSC Labs</p>
+    <p>Routing • Switching • Cyber</p>
+    <p>© 2026 RSC Educación</p>
+</footer>
+
+
+<script>
+function downloadResults() {
+    const name = document.getElementById(
+        "student-name"
+    ).value.trim();
+
+    if (!name) {
+        alert("Ingrese su nombre completo.");
+        return;
+    }
+
+    const lines = [
+        "RSC LABS",
+        "RSC ANUBIS",
+        "LAB-01 - Recuperación de contraseñas",
+        "========================================",
+        "",
+        "Estudiante: " + name,
+        "Fecha: " + new Date().toLocaleString("es-CR"),
+        "",
+        "RESULTADOS",
+        "========================================",
+        ""
+    ];
+
+    document.querySelectorAll(
+        ".results-table tbody tr"
+    ).forEach(row => {
+
+        const file = row.cells[0].querySelector("input").value.trim();
+        const inputs = row.querySelectorAll("input");
+
+        lines.push(
+            "Archivo: " + file,
+            "Algoritmo: " + (inputs[1].value.trim() || "Sin respuesta"),
+            "Palabra recuperada: " + (inputs[2].value.trim() || "Sin respuesta"),
+            "Tiempo: " + (inputs[2].value.trim() || "Sin respuesta"),
+            "----------------------------------------",
+            ""
+        );
+    });
+
+    const blob = new Blob(
+        [lines.join("\n")],
+        {type: "text/plain;charset=utf-8"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "RSC-Anubis-LAB-01-" +
+        name.replace(/[^a-zA-Z0-9_-]/g, "_") + ".txt";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+</script>
+</body>
+</html>
